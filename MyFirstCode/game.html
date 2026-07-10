@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Գնդակի որսորդը</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: sans-serif;
+            height: 100vh;
+            margin: 0;
+        }
+        h1 { margin-bottom: 10px; }
+        #gameArea {
+            width: 400px;
+            height: 300px;
+            border: 2px solid white;
+            position: relative;
+            overflow: hidden;
+            background-color: #1e293b;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        #ball {
+            width: 40px;
+            height: 40px;
+            background-color: #ef4444;
+            border-radius: 50%;
+            position: absolute;
+            cursor: pointer;
+            transition: transform 0.1s ease; /* Սահուն շարժման համար */
+        }
+        #ball:active {
+            transform: scale(0.9); /* Սեղմելիս փոքրանում է */
+        }
+        .score-board {
+            font-size: 18px;
+            color: #fbbf24;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Գնդակի որսորդը</h1>
+    <div class="score-board">Միավոր: <span id="score">0</span></div>
+    <div id="gameArea">
+        <div id="ball"></div>
+    </div>
+
+    <script>
+        const ball = document.getElementById('ball');
+        const scoreDisplay = document.getElementById('score');
+        let score = 0;
+        let x = 180; // Սկզբնական կենտրոն
+        let y = 130; // Սկզբնական կենտրոն
+        let dx = 3; // Արագություն X առանցքով
+        let dy = 3; // Արագություն Y առանցքով
+        const gameWidth = 400;
+        const gameHeight = 300;
+        const ballSize = 40;
+
+        function moveBall() {
+            x += dx;
+            y += dy;
+
+            // Եթե գնդակը հասնում է աջ կամ ձախ պատին
+            if (x >= gameWidth - ballSize || x <= 0) {
+                dx = -dx;
+            }
+            // Եթե գնդակը հասնում է վերևի կամ ներքևի պատին
+            if (y >= gameHeight - ballSize || y <= 0) {
+                dy = -dy;
+            }
+
+            ball.style.left = x + 'px';
+            ball.style.top = y + 'px';
+        }
+
+        ball.onclick = () => {
+            score++;
+            scoreDisplay.innerText = score;
+            // Ավելացնում ենք արագությունը
+            dx *= 1.1;
+            dy *= 1.1;
+            // Պատահական գույն սեղմելիս
+            ball.style.backgroundColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+        };
+
+        // Գործարկում ենք խաղը
+        let gameInterval = setInterval(moveBall, 20);
+    </script>
+</body>
+</html>

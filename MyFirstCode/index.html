@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Արմանի կայք</title>
+    <style>
+        body { background: #0f172a; color: white; text-align: center; font-family: sans-serif; padding: 20px; }
+        .container { background: #1e293b; padding: 20px; border-radius: 15px; max-width: 500px; margin: auto; margin-bottom: 20px; }
+        
+        .card { width: 50px; height: 50px; background: #3b82f6; display: inline-flex; justify-content: center; align-items: center; margin: 5px; cursor: pointer; border-radius: 5px; font-size: 0px; transition: all 0.2s; }
+        .card.flipped { background: #f8fafc; font-size: 24px; }
+        
+        input, button { padding: 10px; margin: 5px; border-radius: 5px; border: none; cursor: pointer; }
+        button { background: #3b82f6; color: white; }
+        .score { font-size: 18px; color: #fbbf24; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Ողջույն, ես Արմանն եմ</h1>
+        <p id="clock" style="color: #fbbf24; font-weight: bold;"></p>
+        
+        <p><strong>Սկսնակ Վեբ Ծրագրավորող</strong></p>
+        <p style="text-align: justify; line-height: 1.6;">
+            Բարի գալուստ իմ անձնական կայք: Ես սովորում եմ դպրոցում և ակտիվորեն զարգացնում եմ հմտություններս ծրագրավորման ոլորտում: 
+            Ինձ շատ են գրավում նոր տեխնոլոգիաները և վեբ կայքերի ստեղծումը: 
+            Ազատ ժամանակ զբաղվում եմ ֆոտո և վիդեո մոնտաժով՝ փորձելով միավորել դիզայնն ու կոդը մեկ տեղում:
+        </p>
+        <a href="https://t.me/arman042012" target="_blank" style="color: #60a5fa;">Իմ Telegram-ը</a>
+		<a href="mario.html" target="_blank" style="display:block; margin-top:10px; color:white;">Խաղալ Մարիո</a>
+    </div>
+
+    <div class="container">
+        <h3>🎮 Քար, Թուղթ, Մկրատ</h3>
+        <button onclick="playRPS('Քար')">Քար ✊</button>
+        <button onclick="playRPS('Թուղթ')">Թուղթ ✋</button>
+        <button onclick="playRPS('Մկրատ')">Մկրատ ✌️</button>
+        <p id="res-rps"></p>
+        <div class="score">Դու: <span id="user-score">0</span> | Համակարգիչ: <span id="comp-score">0</span></div>
+    </div>
+
+    <div class="container">
+        <h3>🎲 Գուշակիր Թիվը</h3>
+        <input type="number" id="num" placeholder="1-20">
+        <button onclick="check()">Ստուգել</button>
+        <p id="res"></p>
+    </div>
+
+    <div class="container">
+        <h3>🧠 Հիշողության խաղ</h3>
+        <div id="game"></div>
+        <a href="game.html" target="_blank" style="display:block; margin-top:10px; color:blue; text-decoration:none;">Խաղալ իմ նոր խաղը</a>
+        <a href="snake.html" target="_blank" style="display:block; margin-top:10px; color:blue;">Խաղալ Օձիկ խաղը</a>
+    </div>
+
+   
+    <script>
+        setInterval(() => { document.getElementById('clock').innerText = new Date().toLocaleTimeString(); }, 1000);
+
+        // RPS Logic
+        let userScore = 0;
+        let compScore = 0;
+        function playRPS(userChoice) {
+            const choices = ['Քար', 'Թուղթ', 'Մկրատ'];
+            const computerChoice = choices[Math.floor(Math.random() * 3)];
+            let resText = "";
+            if (userChoice === computerChoice) resText = "Ոչ-ոքի! 🤝";
+            else if ((userChoice === 'Քար' && computerChoice === 'Մկրատ') || (userChoice === 'Թուղթ' && computerChoice === 'Քար') || (userChoice === 'Մկրատ' && computerChoice === 'Թուղթ')) {
+                resText = "Հաղթեցիր! 🎉";
+                userScore++;
+            } else {
+                resText = "Պարտվեցիր! 🤖";
+                compScore++;
+            }
+            document.getElementById('res-rps').innerText = resText + " (" + userChoice + " vs " + computerChoice + ")";
+            document.getElementById('user-score').innerText = userScore;
+            document.getElementById('comp-score').innerText = compScore;
+        }
+
+        // Number Guessing
+        const secret = Math.floor(Math.random() * 20) + 1;
+        function check() {
+            const v = document.getElementById('num').value;
+            const res = document.getElementById('res');
+            if(v == secret) res.innerText = "Ճիշտ է! 🎉";
+            else res.innerText = v > secret ? "Ցածր..." : "Բարձր...";
+        }
+
+        // Memory Game
+        const emojis = ['🍎', '🍎', '🐶', '🐶', '🚀', '🚀', '⭐', '⭐'];
+        emojis.sort(() => Math.random() - 0.5);
+        const game = document.getElementById('game');
+        let flipped = [];
+        emojis.forEach(e => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerText = e;
+            card.onclick = () => {
+                if(flipped.length < 2 && !card.classList.contains('flipped')) {
+                    card.classList.add('flipped');
+                    flipped.push(card);
+                    if(flipped.length === 2) {
+                        setTimeout(() => {
+                            if(flipped[0].innerText !== flipped[1].innerText) flipped.forEach(c => c.classList.remove('flipped'));
+                            flipped = [];
+                        }, 1000);
+                    }
+                }
+            };
+            game.appendChild(card);
+        });
+    </script>
+</body>
+</html>
